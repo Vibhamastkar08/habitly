@@ -5,251 +5,323 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Habitly - Habit Tracker</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS Styling -->
+    <style>
+
+        /* CSS VARIABLES */
+        :root {
+            --navy: #0B1F3A;
+            --teal: #14B8A6;
+            --background: #F8FAFC;
+            --white: #FFFFFF;
+            --text: #334155;
+            --muted: #64748B;
+            --spacing: 16px;
+        }
+
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        header {
+            background: var(--navy);
+            color: white;
+            padding: 28px 8%;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        header h1 {
+            font-size: 32px;
+            font-weight: 800;
+        }
+
+        header p {
+            color: #CBD5E1;
+            font-size: 14px;
+        }
+
+        .date {
+            background: rgba(255,255,255,0.1);
+            padding: 10px 16px;
+            border-radius: 8px;
+        }
+
+        /* MAIN */
+        main {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 24px;
+        }
+
+        h2 {
+            color: var(--navy);
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        section {
+            margin-bottom: 45px;
+        }
+
+        /* SUMMARY CARDS */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .stat-card h3 {
+            color: var(--teal);
+            font-size: 28px;
+        }
+
+        .stat-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* HABIT GRID */
+        .habit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        /* HABIT CARD */
+        .habit-card {
+            background: var(--white);
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .habit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .habit-emoji {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .habit-card h3 {
+            color: var(--navy);
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .streak {
+            color: var(--teal);
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        /* BUTTON */
+        button {
+            background: var(--teal);
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background: #0F9488;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--navy);
+            color: white;
+            text-align: center;
+            padding: 25px;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 768px) {
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            header {
+                padding: 24px 18px;
+            }
+
+            header h1 {
+                font-size: 27px;
+            }
+
+            main {
+                padding: 0 16px;
+                margin: 28px auto;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .habit-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
 </head>
 
 <body>
 
-    
-<style>
-/* Google Font */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-
-/* 1. CSS Variables */
-:root {
-    --navy: #0B1F3A;
-    --teal: #14B8A6;
-    --background: #F8FAFC;
-    --white: #FFFFFF;
-    --text: #334155;
-    --muted: #64748B;
-    --spacing: 16px;
-}
-
-/* 2. Basic Styling */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: 'Inter', Arial, sans-serif;
-    background: var(--background);
-    color: var(--text);
-    line-height: 1.6;
-}
-
-/* 3. Header */
-header {
-    background: var(--navy);
-    color: white;
-    padding: 32px 8%;
-}
-
-header h1 {
-    font-size: 32px;
-    margin-bottom: 5px;
-}
-
-header p {
-    color: #CBD5E1;
-    margin-top: 5px;
-}
-
-/* 4. Main Content */
-main {
-    max-width: 1200px;
-    margin: 40px auto;
-    padding: 0 24px;
-}
-
-section {
-    margin-bottom: 40px;
-}
-
-section h2 {
-    color: var(--navy);
-    margin-bottom: 20px;
-    font-size: 24px;
-}
-
-/* 5. Summary Cards */
-section:first-child > div {
-    display: inline-block;
-    width: 31%;
-    margin-right: 1.5%;
-    background: var(--white);
-    padding: 24px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-    vertical-align: top;
-}
-
-section:first-child h3 {
-    font-size: 28px;
-    color: var(--teal);
-}
-
-/* 6. Habit Cards */
-section:nth-child(2) {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 20px;
-}
-
-section:nth-child(2) h2 {
-    grid-column: 1 / -1;
-}
-
-section:nth-child(2) > div {
-    background: var(--white);
-    padding: 24px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-section:nth-child(2) > div:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.10);
-}
-
-section:nth-child(2) h3 {
-    color: var(--navy);
-    margin-bottom: 10px;
-}
-
-section:nth-child(2) p {
-    color: var(--muted);
-    margin-bottom: 18px;
-}
-
-/* 7. Complete Button */
-button {
-    background: var(--teal);
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.3s ease;
-}
-
-button:hover {
-    background: #0F9488;
-}
-
-/* 8. Footer */
-footer {
-    background: var(--navy);
-    color: white;
-    text-align: center;
-    padding: 24px;
-    margin-top: 50px;
-}
-
-/* 9. Responsive Design */
-@media (max-width: 600px) {
-
-    header {
-        padding: 24px;
-    }
-
-    main {
-        padding: 0 16px;
-        margin: 24px auto;
-    }
-
-    section:first-child > div {
-        display: block;
-        width: 100%;
-        margin: 0 0 16px;
-    }
-
-    section:nth-child(2) {
-        grid-template-columns: 1fr;
-    }
-
-}
-</style>
-
-    
-
-    <!-- Header -->
+    <!-- HEADER -->
     <header>
-        <h1>🌱 Habitly</h1>
-        <p>Build better habits, one day at a time.</p>
-        <p>Friday, 1 January 2027</p>
+        <div class="header-content">
+
+            <div>
+                <h1>🌱 Habitly</h1>
+                <p>Build better habits, one day at a time.</p>
+            </div>
+
+            <p class="date">Friday, 1 January 2027</p>
+
+        </div>
     </header>
 
     <main>
 
-        <!-- Summary Statistics -->
+        <!-- SUMMARY SECTION -->
         <section>
+
             <h2>Your Progress</h2>
 
-            <div>
-                <h3>3/5</h3>
-                <p>Done Today</p>
+            <div class="stats">
+
+                <div class="stat-card">
+                    <h3>3/5</h3>
+                    <p>Done Today</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>12 Days</h3>
+                    <p>Best Streak</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>78%</h3>
+                    <p>This Week</p>
+                </div>
+
             </div>
 
-            <div>
-                <h3>12 Days</h3>
-                <p>Best Streak</p>
-            </div>
-
-            <div>
-                <h3>78%</h3>
-                <p>This Week</p>
-            </div>
         </section>
 
-        <!-- Habit Cards -->
+        <!-- HABITS SECTION -->
         <section>
-            <h2>My Habits</h2>
 
-            <div>
-                <h3>📚 Read a Book</h3>
-                <p>7 days streak</p>
-                <button type="button">Complete</button>
-            </div>
+            <h2>My Daily Habits</h2>
 
-            <div>
-                <h3>💧 Drink Water</h3>
-                <p>12 days streak</p>
-                <button type="button">Complete</button>
-            </div>
+            <div class="habit-grid">
 
-            <div>
-                <h3>💻 Practice Coding</h3>
-                <p>5 days streak</p>
-                <button type="button">Complete</button>
-            </div>
+                <div class="habit-card">
+                    <div class="habit-emoji">📚</div>
+                    <h3>Read a Book</h3>
+                    <p class="streak">🔥 7 Days Streak</p>
+                    <button type="button">Complete</button>
+                </div>
 
-            <div>
-                <h3>🧘 Meditation</h3>
-                <p>3 days streak</p>
-                <button type="button">Complete</button>
-            </div>
+                <div class="habit-card">
+                    <div class="habit-emoji">💧</div>
+                    <h3>Drink Water</h3>
+                    <p class="streak">🔥 12 Days Streak</p>
+                    <button type="button">Complete</button>
+                </div>
 
-            <div>
-                <h3>🚶 Daily Walk</h3>
-                <p>9 days streak</p>
-                <button type="button">Complete</button>
+                <div class="habit-card">
+                    <div class="habit-emoji">💻</div>
+                    <h3>Practice Coding</h3>
+                    <p class="streak">🔥 5 Days Streak</p>
+                    <button type="button">Complete</button>
+                </div>
+
+                <div class="habit-card">
+                    <div class="habit-emoji">🧘</div>
+                    <h3>Meditation</h3>
+                    <p class="streak">🔥 3 Days Streak</p>
+                    <button type="button">Complete</button>
+                </div>
+
+                <div class="habit-card">
+                    <div class="habit-emoji">🚶</div>
+                    <h3>Daily Walk</h3>
+                    <p class="streak">🔥 9 Days Streak</p>
+                    <button type="button">Complete</button>
+                </div>
+
             </div>
 
         </section>
 
     </main>
 
-    <!-- Footer -->
+    <!-- FOOTER -->
     <footer>
         <p>Built with the CodGen Frontend Internship | codgen.in</p>
     </footer>
 
 </body>
 </html>
+
 
